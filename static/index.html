@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Agent Arena</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <nav id="nav">
+        <div class="nav-brand">Agent Arena</div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-view="arena">Arena</button>
+            <button class="nav-tab" data-view="pipeline">Pipeline</button>
+            <button class="nav-tab" data-view="history">History</button>
+        </div>
+        <div class="nav-status" id="agents-status"></div>
+    </nav>
+
+    <main>
+        <!-- Arena Mode -->
+        <section id="view-arena" class="view">
+            <div class="config-panel">
+                <h2>Arena Mode - Parallel Comparison</h2>
+                <div class="form-group">
+                    <label>Task Prompt</label>
+                    <textarea id="arena-prompt" rows="4" placeholder="Enter your coding task..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Agents</label>
+                        <div class="checkbox-group" id="arena-agents">
+                            <label class="checkbox"><input type="checkbox" value="claude" checked> Claude Code</label>
+                            <label class="checkbox"><input type="checkbox" value="codex" checked> Codex</label>
+                            <label class="checkbox"><input type="checkbox" value="opencode"> OpenCode</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Working Directory (optional)</label>
+                        <input type="text" id="arena-workdir" placeholder="/path/to/project">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Claude Model</label>
+                        <input type="text" id="arena-model-claude" placeholder="e.g. sonnet">
+                    </div>
+                    <div class="form-group">
+                        <label>Codex Model</label>
+                        <input type="text" id="arena-model-codex" placeholder="e.g. o3-mini">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button id="arena-start" class="btn btn-primary">Start Arena</button>
+                    <button id="arena-cancel" class="btn btn-danger" style="display:none">Cancel</button>
+                    <span id="arena-timer" class="timer"></span>
+                </div>
+            </div>
+            <div id="arena-results" class="arena-grid"></div>
+        </section>
+
+        <!-- Pipeline Mode -->
+        <section id="view-pipeline" class="view" style="display:none">
+            <div class="config-panel">
+                <h2>Pipeline Mode - Sequential Chain</h2>
+                <div class="form-group">
+                    <label>Initial Prompt</label>
+                    <textarea id="pipeline-prompt" rows="4" placeholder="Enter the initial task..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Working Directory (optional)</label>
+                    <input type="text" id="pipeline-workdir" placeholder="/path/to/project">
+                </div>
+                <div id="pipeline-stages">
+                    <h3>Stages</h3>
+                    <div class="stage-list" id="stage-list"></div>
+                    <button id="add-stage" class="btn btn-secondary">+ Add Stage</button>
+                </div>
+                <div class="form-actions">
+                    <button id="pipeline-start" class="btn btn-primary">Start Pipeline</button>
+                    <button id="pipeline-cancel" class="btn btn-danger" style="display:none">Cancel</button>
+                    <span id="pipeline-timer" class="timer"></span>
+                </div>
+            </div>
+            <div id="pipeline-results"></div>
+        </section>
+
+        <!-- History -->
+        <section id="view-history" class="view" style="display:none">
+            <h2>Task History</h2>
+            <div id="history-list" class="history-list"></div>
+        </section>
+    </main>
+
+    <script src="/static/js/components.js"></script>
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/arena.js"></script>
+    <script src="/static/js/pipeline.js"></script>
+    <script src="/static/js/history.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
